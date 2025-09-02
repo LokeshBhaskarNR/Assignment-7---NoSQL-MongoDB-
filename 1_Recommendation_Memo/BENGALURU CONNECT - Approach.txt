@@ -1,0 +1,78 @@
+"BENGALURU CONNECT" Platform Dilemma 
+
+Major Features :
+
+1. Event Ticketing - Users book tickets for limited number of seats for any events happening in Bengaluru (from 20 seats in Koramangala to 100 seats in Indiranagar)
+
+2. Local News Feed : Active, real-time feed, users can post and read news, photos, videos about their neighborhood.
+
+Business Requirements :
+
+REQUIREMENT A -->
+"Ticket Sales"
+-- A transaction must be 100% reliable
+-- If a user's booking fails halfway through, the seat must immediately be available for others.
+
+REQUIREMENT B -->
+"News Feed"
+-- Updates must be fast and always available
+-- Must handle millions of users concurrently
+-- Minor Delay in acceptable in reflecting the updates across users
+
+REQUIREMENT C -->
+"User Profiles"
+-- Flexible user portfolio.
+-- Support variable profile structure depending on user's interest.
+
+---------------------- APPROACH ----------------------
+
+RDBMS SQL --> Cannot fulfill Requirement B and C
+NoSQL DATABASE --> Cannot fulfill Requirement A
+
+"HYBRID APPROACH" --> Use Combination Of SQL and NoSQL.
+
+-- Ticket Sales needs ACID guarantees, low latency, correct commits to eliminate double-sells. [MySQL, Postgre SQL]
+
+-- News Feed needs extremely fast, highly available, and horizontally scalable. Distributed NoSQL stores. [Cassandra, DynamoDB]
+
+-- User Profiles needs schema flexibility. Usage of Document Data store provides variable attribute insertion [MongoDB]
+
+
+Explanation Based on CAP Theorem
+
+
+1. Requirement A — Ticket Sales
+Needs strict consistency
+Sacrifices availability during failures to guarantee no double-sells.
+
+2. Requirement B — News Feed
+Needs extreme availability
+Sacrifices strict consistency so the system stays available at scale.
+
+3. Requirement C — User Profiles
+emphasize availability and schema-less structure
+Sacrifices strict consistency for availability + flexibility.
+
+Final Solution : 
+
+So, using a hybrid approach which constitutes multiple types of DB we can fulfill each of the application's requirement independently.
+
+Ticketing = CP
+
+Feed = AP
+
+Profiles = AP
+
+
+
+
+
+
+
+
+
+
+
+
+
+
